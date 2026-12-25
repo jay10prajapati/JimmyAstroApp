@@ -1,5 +1,7 @@
 # JimmyAstroApp
 
+**Live app: [https://jay10prajapati.github.io/JimmyAstroApp/](https://jay10prajapati.github.io/JimmyAstroApp/)**
+
 JimmyAstroApp is a modified, open-source Vedic astrology app. It keeps the original calculation screens so you can inspect the chart, dashas, strengths, and daily guidance, then adds a chat layer for mind patterns, career strengths, goals, and practical self-improvement.
 
 Originally created by Chethan ([https://github.com/chethandvg](https://github.com/chethandvg)). This repository is a modified version named JimmyAstroApp. See [NOTICE](NOTICE) and [LICENSE.txt](LICENSE.txt).
@@ -104,7 +106,11 @@ npm test
 
 ## GitHub Pages
 
-Local development uses `/` as the Vite base path. If you later publish to GitHub Pages at `https://<user>.github.io/JimmyAstroApp/`, build with:
+The calculation screens are published at [https://jay10prajapati.github.io/JimmyAstroApp/](https://jay10prajapati.github.io/JimmyAstroApp/). Pushes to `main` that change `web/` deploy automatically.
+
+GitHub Pages hosts the static browser app only. Chat still needs the local Python API, so use Chat from a local run.
+
+Local development uses `/` as the Vite base path. A Pages build needs:
 
 ```bash
 cd web

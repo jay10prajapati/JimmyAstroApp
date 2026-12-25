@@ -128,15 +128,14 @@ Known limit: the Python chat/MCP engine currently supports Lahiri, Raman, and Kr
 - Browser-checked profile creation, Today, Week, Month, Year, Chart, Chat, Matching, Settings, About, and the report.
 - Verified a sample chart: Asha, 12 May 1990, 06:00, Mysuru → Lagna Aries, Moon Scorpio / Jyeshtha.
 - Python tests: 6 passed. Web tests: 442 passed.
+- GitHub repo: https://github.com/jay10prajapati/JimmyAstroApp
+- GitHub Pages: https://jay10prajapati.github.io/JimmyAstroApp/ (calculation screens only; Chat still needs the local API)
 
 ## Not done yet
 
-- Git has no commits yet. Nothing has been pushed.
-- GitHub repo `JimmyAstroApp` has not been created. `gh` was not installed during the first build.
 - No AI key is required, and none is configured by default.
 - MCP is a local stdio server, not a public hosted service.
 - Chat answers without a model are useful but still template-like.
-- GitHub Pages is not published. If it is later, build with `VITE_BASE=/JimmyAstroApp/`.
 
 ## Out of scope for the first build
 

@@ -1,6 +1,6 @@
 # JimmyAstroApp
 
-**Live app: [https://chethandvg.github.io/](https://chethandvg.github.io/)**
+**Live app: [https://jay10prajapati.github.io/JimmyAstroApp/](https://jay10prajapati.github.io/JimmyAstroApp/)**
 
 A private Vedic astrology web app: your birth chart and Vimsottari dashas, plus daily, weekly,
 monthly and yearly guidance from classical rules (Tara bala, Chandra bala, Chandrashtama, gochara
@@ -8,8 +8,9 @@ with vedha and ashtakavarga, Sade Sati, Muntha, panchanga cautions), with sunris
 (Rahu Kalam, choghadiya, horas) for wherever you are today. Every result shows its reasons and
 their classical sources, in plain, original wording.
 
-The app is a static site (GitHub Pages) and works offline once it has loaded. It is the browser
-companion of the Python toolkit in the repository root, which follows P. V. R. Narasimha Rao's
+The calculation screens are a static site (GitHub Pages) and work offline once loaded. Chat needs
+the local Python API in the repository root. This is JimmyAstroApp, a modified version of the
+original web app. The Python toolkit follows P. V. R. Narasimha Rao's
 *Vedic Astrology: An Integrated Approach*.
 
 > Traditional Jyotish indications computed from classical rules. They are not validated
@@ -17,9 +18,10 @@ companion of the Python toolkit in the repository root, which follows P. V. R. N
 
 ## Privacy
 
-- Everything is computed on your device, in a Web Worker. Birth details, profiles and settings
-  are kept only in this browser's `localStorage`; there is no server, account, analytics or
-  tracking. The only requests the app makes are for its own files.
+- Calculation screens compute on your device, in a Web Worker. Birth details, profiles and settings
+  are kept only in this browser's `localStorage`; there is no account, analytics or tracking.
+- Chat, when used from a local run, sends the open profile’s birth details and the question to the
+  local chat service. GitHub Pages does not host that service.
 - The city search runs over a table bundled with the app (`public/data/cities.json`), so typed
   place names never leave the device.
 - After the first visit a service worker keeps the app, the engine and the city table cached,
