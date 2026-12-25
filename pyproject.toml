@@ -1,0 +1,18 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "jimmy-astro-app"
+version = "0.1.0"
+description = "JimmyAstroApp: Vedic chart calculations plus grounded psychology and career chat"
+readme = "README.md"
+requires-python = ">=3.10"
+license = "AGPL-3.0-or-later"
+license-files = ["LICENSE.txt"]
+authors = [{ name = "JimmyAstroApp contributors" }]
+keywords = ["vedic astrology", "jyotish", "kundli", "chat", "mcp"]
+dependencies = ["pyswisseph==2.10.3.2", "tzdata>=2024.1"]
+
+[tool.setuptools]
+packages = ["vedic_toolkit", "backend", "mcp_server"]
