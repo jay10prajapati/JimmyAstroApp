@@ -67,7 +67,7 @@ class Settings:
     refraction:bool=True
 
     def __post_init__(self):
-        if self.ayanamsa not in ('lahiri','raman','krishnamurti'):raise ValueError('Unsupported ayanamsa')
+        if self.ayanamsa not in ('lahiri','raman','krishnamurti','true_citra','true_pushya','yukteshwar'):raise ValueError('Unsupported ayanamsa')
         if self.node not in ('mean','true'):raise ValueError('node must be mean or true')
         if self.engine not in ('moshier','swiss'):raise ValueError('engine must be moshier or swiss')
         if self.engine=='swiss' and not self.ephemeris_path:raise ValueError('Swiss mode requires ephemeris_path')
@@ -79,7 +79,14 @@ class Settings:
 class Ephemeris:
     def __init__(self,settings=None):self.settings=settings or Settings()
     def _configure(self):
-        modes={'lahiri':swe.SIDM_LAHIRI,'raman':swe.SIDM_RAMAN,'krishnamurti':swe.SIDM_KRISHNAMURTI}
+        modes={
+            'lahiri':swe.SIDM_LAHIRI,
+            'raman':swe.SIDM_RAMAN,
+            'krishnamurti':swe.SIDM_KRISHNAMURTI,
+            'true_citra':swe.SIDM_TRUE_CITRA,
+            'true_pushya':swe.SIDM_TRUE_PUSHYA,
+            'yukteshwar':swe.SIDM_YUKTESHWAR,
+        }
         swe.set_sid_mode(modes[self.settings.ayanamsa])
         if self.settings.engine=='swiss':swe.set_ephe_path(self.settings.ephemeris_path)
     @property

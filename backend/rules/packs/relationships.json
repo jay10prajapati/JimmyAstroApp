@@ -1,0 +1,78 @@
+{
+  "domain": "relationships",
+  "description": "Relationships, marriage, and partnership rules (7th house/lord, Venus/Jupiter, D9 Navamsa).",
+  "rules": [
+    {
+      "id": "rel.seventh_lord_well_placed",
+      "domain": "relationships",
+      "title": "7th lord in Kendra, Trikona, or 11th",
+      "polarity": "supportive",
+      "condition": { "op": "planet_in_houses", "planet": "lord_7", "houses": [1, 4, 5, 7, 9, 10, 11] },
+      "traditional_text": "The 7th lord occupies a Kendra, Trikona, or 11th house, classically supporting constructive partnerships, mutual visibility, and steady relational commitments.",
+      "coaching_text": "Relationships tend to grow strongest when expectations, shared roles, and long-term values are spoken openly.",
+      "source": "BPHS ch. 24 (7th lord); Rao D9 synthesis",
+      "depends_on_varga": ["D1", "D9"],
+      "strength_modifiers": [
+        { "when": { "op": "planet_shadbala_strong", "planet": "lord_7", "value": true }, "effect": "supporting", "note": "Strong 7th lord supports steadiness in partnership." }
+      ],
+      "exceptions_or_conflicts": [
+        { "when": { "op": "planet_combust", "planet": "lord_7", "value": true }, "note": "Combust 7th lord can signal friction around autonomy versus compromise.", "cancels": false }
+      ]
+    },
+    {
+      "id": "rel.seventh_lord_dusthana",
+      "domain": "relationships",
+      "title": "7th lord in Dusthana (6, 8, or 12)",
+      "polarity": "challenging",
+      "condition": { "op": "planet_in_houses", "planet": "lord_7", "houses": [6, 8, 12] },
+      "traditional_text": "The 7th lord resides in the 6th, 8th, or 12th house, traditionally asking for extra patience, adaptability, and clear communication around adjustments in partnership.",
+      "coaching_text": "Healthy partnerships for you depend on explicit agreements about conflict repair, personal space, and shared responsibilities.",
+      "source": "BPHS ch. 24; Phaladeepika ch. 15",
+      "depends_on_varga": ["D1", "D9"],
+      "strength_modifiers": [
+        { "when": { "op": "planet_dignity_in", "planet": "Venus", "dignities": ["exalted", "own", "moolatrikona"] }, "effect": "supporting", "note": "Strong Venus supports relational warmth and repair." }
+      ],
+      "exceptions_or_conflicts": []
+    },
+    {
+      "id": "rel.venus_dignified",
+      "domain": "relationships",
+      "title": "Venus strong in dignity or Shadbala",
+      "polarity": "supportive",
+      "condition": {
+        "op": "any",
+        "items": [
+          { "op": "planet_dignity_in", "planet": "Venus", "dignities": ["exalted", "moolatrikona", "own"] },
+          { "op": "planet_shadbala_strong", "planet": "Venus", "value": true }
+        ]
+      },
+      "traditional_text": "Venus (Kalatrakaraka for harmony and relating) carries strong dignity or Shadbala, favouring diplomacy, appreciation, and relational grace.",
+      "coaching_text": "Your capacity for warmth, negotiation, and creating pleasant shared environments is a real relational anchor.",
+      "source": "BPHS ch. 3; Rao ch. 15 & D9",
+      "depends_on_varga": ["D1", "D9"],
+      "strength_modifiers": [],
+      "exceptions_or_conflicts": [
+        { "when": { "op": "planet_combust", "planet": "Venus", "value": true }, "note": "Combust Venus can mute expression of affection or blur boundaries.", "cancels": false }
+      ]
+    },
+    {
+      "id": "rel.jupiter_aspects_seventh_lord",
+      "domain": "relationships",
+      "title": "Jupiter supports the 7th lord",
+      "polarity": "supportive",
+      "condition": {
+        "op": "any",
+        "items": [
+          { "op": "planet_aspects_planet", "from": "Jupiter", "to": "lord_7" },
+          { "op": "lords_conjunct", "a": "Jupiter", "b": "lord_7" }
+        ]
+      },
+      "traditional_text": "Jupiter joins or casts Parashari drishti onto the 7th lord, traditionally bringing wisdom, goodwill, and constructive perspective to partnerships.",
+      "coaching_text": "Shared ethics, curiosity, and mutual respect matter more than fleeting chemistry in lasting partnerships.",
+      "source": "Phaladeepika ch. 15; Rao ch. 10",
+      "depends_on_varga": ["D1", "D9"],
+      "strength_modifiers": [],
+      "exceptions_or_conflicts": []
+    }
+  ]
+}

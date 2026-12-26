@@ -1,0 +1,95 @@
+{
+  "domain": "mind",
+  "description": "Mind, temperament, emotional pattern, and self-growth rules (1st/4th/5th, Moon/Mercury, D27).",
+  "rules": [
+    {
+      "id": "mind.moon_kendra_trikona",
+      "domain": "mind",
+      "title": "Moon anchored in Kendra or Trikona",
+      "polarity": "supportive",
+      "condition": { "op": "planet_in_houses", "planet": "Moon", "houses": [1, 4, 5, 7, 9, 10] },
+      "traditional_text": "The Moon occupies a Kendra or Trikona from the Lagna, giving emotional visibility and direct connection between feeling and action.",
+      "coaching_text": "Your emotional state strongly shapes your momentum. Naming how you feel early helps you choose responses deliberately rather than reacting on autopilot.",
+      "source": "BPHS ch. 24; Phaladeepika ch. 15",
+      "depends_on_varga": ["D1", "D27"],
+      "strength_modifiers": [
+        { "when": { "op": "planet_shadbala_strong", "planet": "Moon", "value": true }, "effect": "supporting", "note": "Moon meets the Shadbala requirement, supporting emotional steadiness." }
+      ],
+      "exceptions_or_conflicts": [
+        { "when": { "op": "planet_dignity_in", "planet": "Moon", "dignities": ["debilitated"] }, "note": "Debilitated Moon intensifies emotional sensitivity and calls for grounding habits.", "cancels": false }
+      ]
+    },
+    {
+      "id": "mind.moon_dusthana",
+      "domain": "mind",
+      "title": "Moon in Dusthana (6, 8, or 12)",
+      "polarity": "challenging",
+      "condition": { "op": "planet_in_houses", "planet": "Moon", "houses": [6, 8, 12] },
+      "traditional_text": "The Moon resides in the 6th, 8th, or 12th house, turning emotional energy toward problem-solving, depth introspection, or private replenishment.",
+      "coaching_text": "Unprocessed stress shows up quickly in sleep or worry loops. Quiet decompression, clear boundaries, and structured daily routines restore equilibrium fast.",
+      "source": "BPHS ch. 24; Rao PDF 108",
+      "depends_on_varga": ["D1", "D27"],
+      "strength_modifiers": [
+        { "when": { "op": "planet_aspects_planet", "from": "Jupiter", "to": "Moon" }, "effect": "supporting", "note": "Jupiter's aspect softens lunar strain and brings perspective." }
+      ],
+      "exceptions_or_conflicts": []
+    },
+    {
+      "id": "mind.mercury_strong",
+      "domain": "mind",
+      "title": "Mercury strong in Shadbala or dignity",
+      "polarity": "supportive",
+      "condition": {
+        "op": "any",
+        "items": [
+          { "op": "planet_shadbala_strong", "planet": "Mercury", "value": true },
+          { "op": "planet_dignity_in", "planet": "Mercury", "dignities": ["exalted", "moolatrikona", "own"] }
+        ]
+      },
+      "traditional_text": "Mercury carries solid strength or dignity, supporting discrimination (viveka), adaptable learning, and articulate expression.",
+      "coaching_text": "Breaking complex problems into smaller testable pieces is a natural mental superpower. Use it to replace rumination with clear next experiments.",
+      "source": "BPHS ch. 3; Rao ch. 15",
+      "depends_on_varga": ["D1", "D27"],
+      "strength_modifiers": [],
+      "exceptions_or_conflicts": [
+        { "when": { "op": "planet_combust", "planet": "Mercury", "value": true }, "note": "Mercury is combust; verify assumptions before speaking or committing quickly.", "cancels": false }
+      ]
+    },
+    {
+      "id": "mind.kemadruma_check",
+      "domain": "mind",
+      "title": "Kemadruma lunar isolation pattern",
+      "polarity": "challenging",
+      "condition": { "op": "has_yoga", "name": "Kemadruma" },
+      "traditional_text": "No classical planet (other than Sun, Rahu, Ketu) flanks the Moon in the 2nd or 12th sign, forming the base Kemadruma condition — traditionally noting periods of inner solitude or self-reliance.",
+      "coaching_text": "You can sometimes feel emotionally unsupported even around others. Deliberately building one or two steady sounding boards makes a noticeable difference.",
+      "source": "Rao PDF 109; Phaladeepika ch. 6",
+      "depends_on_varga": ["D1"],
+      "strength_modifiers": [],
+      "exceptions_or_conflicts": [
+        { "when": { "op": "planet_aspects_planet", "from": "Jupiter", "to": "Moon" }, "note": "Jupiter's aspect provides a classical cushion against lunar isolation.", "cancels": false }
+      ]
+    },
+    {
+      "id": "mind.saturn_influences_moon",
+      "domain": "mind",
+      "title": "Saturn conjunct or aspecting Moon",
+      "polarity": "challenging",
+      "condition": {
+        "op": "any",
+        "items": [
+          { "op": "lords_conjunct", "a": "Saturn", "b": "Moon" },
+          { "op": "planet_aspects_planet", "from": "Saturn", "to": "Moon" }
+        ]
+      },
+      "traditional_text": "Saturn links with the Moon by conjunction or Parashari drishti, lending seriousness, realism, caution, and endurance to the emotional mind.",
+      "coaching_text": "Your mind naturally scans for risks and duties before relaxing. Separating real responsibilities from self-imposed pressure prevents quiet burnout.",
+      "source": "Phaladeepika ch. 18; Rao ch. 10",
+      "depends_on_varga": ["D1"],
+      "strength_modifiers": [
+        { "when": { "op": "planet_shadbala_strong", "planet": "Saturn", "value": true }, "effect": "supporting", "note": "Strong Saturn turns emotional restraint into composure and staying power." }
+      ],
+      "exceptions_or_conflicts": []
+    }
+  ]
+}

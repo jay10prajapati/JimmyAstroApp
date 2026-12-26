@@ -3,7 +3,7 @@ from __future__ import annotations
 
 from typing import Any
 
-TOOLKIT_AYANAMSAS = {"lahiri", "raman", "krishnamurti"}
+TOOLKIT_AYANAMSAS = {"lahiri", "raman", "krishnamurti", "true_citra", "true_pushya", "yukteshwar"}
 SIGN_NAMES = (
     "Aries", "Taurus", "Gemini", "Cancer", "Leo", "Virgo",
     "Libra", "Scorpio", "Sagittarius", "Capricorn", "Aquarius", "Pisces",
@@ -54,9 +54,6 @@ def to_engine_spec(birth: dict[str, Any], settings: dict[str, Any] | None = None
     ayanamsa = settings.get("ayanamsa") or (spec.get("settings") or {}).get("ayanamsa") or "lahiri"
     node = settings.get("node") or (spec.get("settings") or {}).get("node") or "mean"
     if ayanamsa not in TOOLKIT_AYANAMSAS:
-        warnings.append(
-            f"Ayanamsa '{ayanamsa}' is available in the chart screens; chat calculations use Lahiri for this reply."
-        )
-        ayanamsa = "lahiri"
+        raise ValueError(f"Unsupported ayanamsa '{ayanamsa}'. Supported: {', '.join(sorted(TOOLKIT_AYANAMSAS))}")
     spec["settings"] = {"ayanamsa": ayanamsa, "node": node if node in ("mean", "true") else "mean", "engine": "moshier"}
     return spec, warnings

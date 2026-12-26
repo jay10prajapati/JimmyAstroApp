@@ -1,0 +1,98 @@
+{
+  "domain": "wealth_dharma",
+  "description": "Wealth, resources, values, and dharma/spirituality rules (2nd/9th/11th/12th, Dhana/Raja yogas, D2/D20).",
+  "rules": [
+    {
+      "id": "wealth.second_eleventh_link",
+      "domain": "wealth_dharma",
+      "title": "2nd and 11th lords connected (Dhana pattern)",
+      "polarity": "supportive",
+      "condition": {
+        "op": "any",
+        "items": [
+          { "op": "lords_conjunct", "a": "lord_2", "b": "lord_11" },
+          { "op": "planet_aspects_planet", "from": "lord_2", "to": "lord_11" },
+          { "op": "planet_aspects_planet", "from": "lord_11", "to": "lord_2" }
+        ]
+      },
+      "traditional_text": "The lords of the 2nd (stored resources) and 11th (gains) connect by conjunction or aspect, forming a classical Dhana Yoga indicator for building financial stability.",
+      "coaching_text": "Steady saving paired with repeatable income streams compounds especially well when you keep spending aligned with core values.",
+      "source": "BPHS ch. 41 (Dhana Yogas); Rao PDF 121-123",
+      "depends_on_varga": ["D1", "D2"],
+      "strength_modifiers": [
+        { "when": { "op": "sav_house_at_least", "house": 11, "min": 30 }, "effect": "supporting", "note": "11th house carries 30+ SAV bindus, reinforcing gains capacity." }
+      ],
+      "exceptions_or_conflicts": []
+    },
+    {
+      "id": "wealth.ninth_lord_strong",
+      "domain": "wealth_dharma",
+      "title": "9th lord (Dharma) strong or well placed",
+      "polarity": "supportive",
+      "condition": {
+        "op": "any",
+        "items": [
+          { "op": "planet_in_houses", "planet": "lord_9", "houses": [1, 4, 5, 7, 9, 10, 11] },
+          { "op": "planet_dignity_in", "planet": "lord_9", "dignities": ["exalted", "moolatrikona", "own"] }
+        ]
+      },
+      "traditional_text": "The 9th lord (Dharma and fortune) occupies a supportive house or strong dignity, grounding values, learning, ethical guidance, and long-term perspective.",
+      "coaching_text": "Clear principles and trusted mentors act as a compass when short-term choices feel noisy.",
+      "source": "BPHS ch. 24 (9th lord); Rao ch. 12 & D20",
+      "depends_on_varga": ["D1", "D20"],
+      "strength_modifiers": [
+        { "when": { "op": "planet_shadbala_strong", "planet": "lord_9", "value": true }, "effect": "supporting", "note": "Strong 9th lord reinforces dharmic conviction." }
+      ],
+      "exceptions_or_conflicts": []
+    },
+    {
+      "id": "wealth.eleventh_sav_strong",
+      "domain": "wealth_dharma",
+      "title": "Strong Ashtakavarga in 11th house (gains)",
+      "polarity": "supportive",
+      "condition": { "op": "sav_house_at_least", "house": 11, "min": 30 },
+      "traditional_text": "The 11th house (Labha) carries 30 or more SAV bindus, supporting networks, long-term aims, and steady fruits from sustained effort.",
+      "coaching_text": "Long-horizon aims and supportive communities tend to yield better outcomes than solo short-term pushes.",
+      "source": "Rao ch. 25.5 (PDF 298-301)",
+      "depends_on_varga": ["D1"],
+      "strength_modifiers": [],
+      "exceptions_or_conflicts": []
+    },
+    {
+      "id": "wealth.daridra_present",
+      "domain": "wealth_dharma",
+      "title": "Daridra yoga pattern flagged for review",
+      "polarity": "challenging",
+      "condition": { "op": "has_any_yoga_in_category", "category": "daridra" },
+      "traditional_text": "One or more classical Daridra condition matches are present. Per traditional method, these are always weighed alongside Dhana yogas, trinal relief, and planetary strength before drawing conclusions.",
+      "coaching_text": "Treat resource discipline, clear buffers, and deliberate financial habits as practical leverage rather than worrying about a single chart label.",
+      "source": "Rao PDF 131-132 (Daridra yogas & relief)",
+      "depends_on_varga": ["D1", "D2"],
+      "strength_modifiers": [],
+      "exceptions_or_conflicts": [
+        { "when": { "op": "sav_house_at_least", "house": 11, "min": 28 }, "note": "11th house SAV >= 28 buffers resource strain.", "cancels": false }
+      ]
+    },
+    {
+      "id": "wealth.vipareeta_resilience",
+      "domain": "wealth_dharma",
+      "title": "Vipareeta Raja Yoga resilience",
+      "polarity": "supportive",
+      "condition": {
+        "op": "any",
+        "items": [
+          { "op": "has_yoga", "name": "Harsha" },
+          { "op": "has_yoga", "name": "Sarala" },
+          { "op": "has_yoga", "name": "Vimala" },
+          { "op": "has_yoga", "name": "Vipareeta_Raaja_base" }
+        ]
+      },
+      "traditional_text": "A Dusthana lord (6th, 8th, or 12th) occupies another Dusthana house, forming Vipareeta Raja Yoga — classically linked with resilience and eventual upside emerging from difficult transitions.",
+      "coaching_text": "Setbacks and constraints often push you toward unexpectedly strong pivots once you stay calm and methodical through the messy middle.",
+      "source": "Rao PDF 124 (Vipareeta Raja Yoga)",
+      "depends_on_varga": ["D1"],
+      "strength_modifiers": [],
+      "exceptions_or_conflicts": []
+    }
+  ]
+}

@@ -1,0 +1,115 @@
+{
+  "domain": "core",
+  "description": "Core chart synthesis rules: Lagna lord, Yogakaraka, Sun/Moon pillars, Parivartana, and pending ties.",
+  "rules": [
+    {
+      "id": "core.lagna_lord_kendra_trikona",
+      "domain": "core",
+      "title": "Lagna lord in Kendra or Trikona",
+      "polarity": "supportive",
+      "condition": { "op": "planet_in_houses", "planet": "lord_1", "houses": [1, 4, 5, 7, 9, 10] },
+      "traditional_text": "The Lagna lord occupies a Kendra (1, 4, 7, 10) or Trikona (5, 9), strengthening vitality, self-direction, and the chart's core capacity to carry out its promises.",
+      "coaching_text": "Your baseline resilience and sense of agency are well anchored. When you commit to a clear direction, you generally find enough steadiness to follow through.",
+      "source": "BPHS ch. 24 v. 1-10; Rao ch. 12",
+      "depends_on_varga": ["D1", "D9"],
+      "strength_modifiers": [
+        { "when": { "op": "planet_shadbala_strong", "planet": "lord_1", "value": true }, "effect": "supporting", "note": "Lagna lord meets or exceeds the Shadbala requirement." },
+        { "when": { "op": "planet_combust", "planet": "lord_1", "value": true }, "effect": "contradicting", "note": "Lagna lord is combust, muting its outward expression." }
+      ],
+      "exceptions_or_conflicts": [
+        { "when": { "op": "planet_dignity_in", "planet": "lord_1", "dignities": ["debilitated"] }, "note": "Lagna lord is debilitated in D1, requiring extra effort and maturity to stabilise.", "cancels": false }
+      ]
+    },
+    {
+      "id": "core.lagna_lord_dusthana",
+      "domain": "core",
+      "title": "Lagna lord in Dusthana (6, 8, or 12)",
+      "polarity": "challenging",
+      "condition": { "op": "planet_in_houses", "planet": "lord_1", "houses": [6, 8, 12] },
+      "traditional_text": "The Lagna lord resides in a Dusthana (6th, 8th, or 12th house), associating self-expression with problem-solving, hidden change, service, or retreat.",
+      "coaching_text": "Growth often comes through navigating friction, privacy, or recovery cycles rather than smooth straight lines. Protecting energy and routines matters more than pushing harder.",
+      "source": "BPHS ch. 24 v. 6, 8, 12; Phaladeepika ch. 15",
+      "depends_on_varga": ["D1"],
+      "strength_modifiers": [
+        { "when": { "op": "planet_shadbala_strong", "planet": "lord_1", "value": true }, "effect": "supporting", "note": "Strong Shadbala helps channel Dusthana intensity into problem-solving or research." }
+      ],
+      "exceptions_or_conflicts": [
+        { "when": { "op": "planet_vipareeta", "planet": "lord_1", "value": true }, "note": "Vipareeta placement turns Dusthana pressure into delayed resilience.", "cancels": false }
+      ]
+    },
+    {
+      "id": "core.has_sign_exchange",
+      "domain": "core",
+      "title": "Parivartana (mutual sign exchange)",
+      "polarity": "supportive",
+      "condition": { "op": "has_sign_exchange" },
+      "traditional_text": "Two planets occupy each other's signs (Parivartana Yoga), linking their house themes closely so each acts almost as if placed in its own sign.",
+      "coaching_text": "Two areas of your life reinforce each other tightly. Progress in one tends to unlock momentum in the other rather than progressing in isolation.",
+      "source": "Rao ch. 11 (Parivartana); Phaladeepika ch. 6",
+      "depends_on_varga": ["D1"],
+      "strength_modifiers": [],
+      "exceptions_or_conflicts": []
+    },
+    {
+      "id": "core.gaja_kesari",
+      "domain": "core",
+      "title": "Gaja-Kesari Yoga",
+      "polarity": "supportive",
+      "condition": { "op": "has_yoga", "name": "Gaja-Kesari" },
+      "traditional_text": "Jupiter occupies an angular house (Kendra) from the Moon, forming Gaja-Kesari Yoga — traditionally linked with sound judgement, perspective, and lasting goodwill.",
+      "coaching_text": "You often regain balance by stepping back to see the larger frame. Mentoring, teaching, or principle-based decisions serve you better than reactive moves.",
+      "source": "BPHS ch. 35; Rao PDF 116",
+      "depends_on_varga": ["D1"],
+      "strength_modifiers": [
+        { "when": { "op": "planet_shadbala_strong", "planet": "Jupiter", "value": true }, "effect": "supporting", "note": "Jupiter is strong in Shadbala, reinforcing the yoga." }
+      ],
+      "exceptions_or_conflicts": [
+        { "when": { "op": "planet_combust", "planet": "Jupiter", "value": true }, "note": "Combust Jupiter weakens Gaja-Kesari delivery.", "cancels": true },
+        { "when": { "op": "planet_dignity_in", "planet": "Jupiter", "dignities": ["debilitated"] }, "note": "Debilitated Jupiter qualifies Gaja-Kesari strongly.", "cancels": false }
+      ]
+    },
+    {
+      "id": "core.budha_aaditya",
+      "domain": "core",
+      "title": "Budha-Aaditya Yoga",
+      "polarity": "supportive",
+      "condition": { "op": "has_yoga", "name": "Budha-Aaditya" },
+      "traditional_text": "Sun and Mercury join in the same sign, forming Budha-Aaditya Yoga — classically associated with sharp intellect, articulate speech, and analytical capacity.",
+      "coaching_text": "Clarity of thought and communication are central assets when you aren't rushed. Writing things down helps separate calm judgement from ego pressure.",
+      "source": "Rao PDF 116; Phaladeepika ch. 6",
+      "depends_on_varga": ["D1"],
+      "strength_modifiers": [
+        { "when": { "op": "planet_shadbala_strong", "planet": "Mercury", "value": true }, "effect": "supporting", "note": "Strong Mercury supports steady analytical expression." }
+      ],
+      "exceptions_or_conflicts": [
+        { "when": { "op": "planet_combust", "planet": "Mercury", "value": true }, "note": "Mercury is combust; outward expression can feel overshadowed until refined.", "cancels": false }
+      ]
+    },
+    {
+      "id": "core.mercury_nature_tie",
+      "domain": "core",
+      "title": "Unresolved Mercury benefic/malefic tie",
+      "polarity": "neutral",
+      "condition": { "op": "has_pending_mercury_tie" },
+      "traditional_text": "Mercury receives an equal balance of natural benefic and malefic association in this chart. Classical source rules leave this tie unresolved, so both readings are retained.",
+      "coaching_text": "Your analytical style adapts strongly to context — constructive environments sharpen it quickly, while chaotic or harsh environments drain it just as fast.",
+      "source": "vedic_toolkit/interpretation.py (pending_mercury_nature policy)",
+      "depends_on_varga": ["D1"],
+      "strength_modifiers": [],
+      "exceptions_or_conflicts": []
+    },
+    {
+      "id": "core.sun_dignified",
+      "domain": "core",
+      "title": "Sun in strong dignity",
+      "polarity": "supportive",
+      "condition": { "op": "planet_dignity_in", "planet": "Sun", "dignities": ["exalted", "moolatrikona", "own"] },
+      "traditional_text": "The Sun occupies its exaltation, moolatrikona, or own sign, strengthening clarity of purpose, authority, and vitality.",
+      "coaching_text": "A clear personal standard helps you lead calmly without needing constant external validation.",
+      "source": "BPHS ch. 3; Rao Table 7",
+      "depends_on_varga": ["D1"],
+      "strength_modifiers": [],
+      "exceptions_or_conflicts": []
+    }
+  ]
+}

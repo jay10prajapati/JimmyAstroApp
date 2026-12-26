@@ -88,18 +88,17 @@ Rules for answers:
 
 ## Accuracy layers
 
-1. **Chart math:** WASM UI and Python toolkit.
-2. **Birth data:** date, time, timezone, place, calculation settings.
-3. **Interpretation:** traditional Jyotish used as coaching language.
-
-Known limit: the Python chat/MCP engine currently supports Lahiri, Raman, and Krishnamurti. Other ayanamsas fall back to Lahiri with a warning. The chart screens still offer the fuller ayanamsa list.
+1. **Chart math:** WASM UI and Python toolkit (full 6-ayanamsa parity: Lahiri, Raman, Krishnamurti, True Citra, True Pushya, Yukteshwar).
+2. **Birth data:** date, time, timezone, place, calculation settings, and ±5 min birth-time sensitivity flags.
+3. **7-Layer Chart Synthesis Ledger:** deterministic pre-interpretation checks (placement, lordship/functional role, dignity/strength, interactions, yogas & exceptions, 3-frame D1/Moon/Varga confirmation, timing activation). See [INTERPRETATION_PIPELINE.md](INTERPRETATION_PIPELINE.md) and [docs/upstream/](docs/upstream/).
+4. **Dual-mode interpretation:** Traditional Parashari Jyotish report + grounded self-reflection coaching chat with explicit tags (`converging`, `mixed`, `conflicting`, `cancelled`, `pending_tie`, `time_sensitive`).
 
 ## Privacy
 
 - Calculation screens keep birth details in the browser.
-- Chat sends the open profile’s birth details and the question to the **local** chat service so it can compute the chart.
-- No account is required.
-- Chat history currently stays in the page session, not on a server.
+- Chat and Guidance Report send the open profile’s birth details to the **local**, stateless Python API so it can compute the chart and 7-layer ledger.
+- No account or backend database is required.
+- Chat history and saved reading snapshots stay in browser `localStorage` (with JSON export/import).
 - MCP callers must supply birth details. The server does not silently read someone else’s stored profile.
 
 ## Implementation map
@@ -107,14 +106,23 @@ Known limit: the Python chat/MCP engine currently supports Lahiri, Raman, and Kr
 | Area | Location |
 | --- | --- |
 | Calculation UI | `web/` |
+| Guidance Report page | `web/src/pages/GuidanceReportPage.tsx` |
 | Chat page | `web/src/pages/ChatPage.tsx` |
-| Chat API | `backend/app.py`, `backend/chat.py` |
+| Chat/snapshot localStorage | `web/src/state/chatStore.ts` |
+| Trust badges & glossary UI | `web/src/ui/chat/TrustBadges.tsx`, `web/src/ui/chat/GlossaryTerm.tsx` |
+| Chat & Report API | `backend/app.py`, `backend/chat.py` |
+| Unified promise model | `backend/promise.py` (parity port of `web/src/engine/promise.ts`) |
+| 7-layer Synthesis Ledger | `backend/synthesis.py` |
+| Rule schema, evaluator & packs | `backend/rules/schema.py`, `backend/rules/evaluator.py`, `backend/rules/packs/*.json` |
+| Sanskrit glossary | `backend/glossary.py` |
 | Tools | `backend/tools.py` |
-| Mapper | `backend/mapper.py` |
 | Grounded answers | `backend/grounded.py` |
 | Birth conversion | `backend/birth.py` |
 | MCP | `mcp_server/server.py` |
-| Python tests | `tests/test_jimmy_tools.py` |
+| Upstream methodology docs | `docs/upstream/PREDICTION_WORKFLOW.md`, `docs/upstream/CALCULATION_PROFILE.md` |
+| Pipeline spec | `INTERPRETATION_PIPELINE.md` |
+| Python tests | `tests/test_jimmy_tools.py`, `tests/test_wasm_parity.py`, `tests/test_benchmarks.py`, `tests/test_promise_parity.py`, `tests/test_synthesis.py`, `tests/test_rules_evaluator.py` |
+| Dev launcher | `scripts/start_dev.sh` |
 | License / attribution | `LICENSE.txt`, `NOTICE` |
 
 ## Done

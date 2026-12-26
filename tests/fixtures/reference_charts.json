@@ -1,0 +1,40 @@
+{
+  "description": "Canonical reference-chart benchmarks for JimmyAstroApp verification.",
+  "charts": [
+    {
+      "id": "book_example_118",
+      "source": "P. V. R. Narasimha Rao, Vedic Astrology: An Integrated Approach (example chart)",
+      "birth": {
+        "name": "Book Example 118",
+        "datetime": "1967-03-08T17:40:00",
+        "timezone": "UTC+05:30",
+        "latitude": 26.3,
+        "longitude": 73.06666666666666
+      },
+      "settings": { "ayanamsa": "lahiri", "node": "mean" },
+      "expected": {
+        "lagna_sign": "Le",
+        "moon_sign": "Cp",
+        "moon_nakshatra": "Dhanishtha"
+      }
+    },
+    {
+      "id": "asha_mysuru_1990",
+      "source": "JimmyAstroApp smoke-test sample chart (PROJECT.md)",
+      "birth": {
+        "name": "Asha",
+        "date": "1990-05-12",
+        "time": "06:00",
+        "timeZone": "Asia/Kolkata",
+        "latitude": 12.2958,
+        "longitude": 76.6394
+      },
+      "settings": { "ayanamsa": "lahiri", "node": "mean" },
+      "expected": {
+        "lagna_sign": "Ar",
+        "moon_sign": "Sc",
+        "moon_nakshatra": "Jyeshtha"
+      }
+    }
+  ]
+}

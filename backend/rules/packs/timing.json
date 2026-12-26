@@ -1,0 +1,77 @@
+{
+  "domain": "timing",
+  "description": "Timing and life-phase rules: Vimshottari MD/AD/PD, Gochara, and Saturn Sade Sati phases.",
+  "rules": [
+    {
+      "id": "timing.dasha_chain_supportive",
+      "domain": "timing",
+      "title": "Active dasha chain carries supportive natal promise",
+      "polarity": "supportive",
+      "condition": { "op": "dasha_chain_effect", "effect": 1 },
+      "traditional_text": "The combined Vimshottari Mahadasha–Antardasha–Pratyantardasha chain scores above the supportive threshold based on lordship, house placement, dignity, Shadbala, and yogas.",
+      "coaching_text": "Current timing tends to reward initiative and steady execution in the areas owned by your active dasha lords.",
+      "source": "BPHS ch. 53 v. 49; Rao ch. 16 (PDF 189-202); unified promise model",
+      "depends_on_varga": ["D1"],
+      "strength_modifiers": [],
+      "exceptions_or_conflicts": [
+        { "when": { "op": "saturn_phase_in", "phases": ["sade_sati_peak", "ashtama_shani"] }, "note": "Saturn is in a demanding transit phase from the natal Moon, pacing outward gains with extra responsibility.", "cancels": false }
+      ]
+    },
+    {
+      "id": "timing.dasha_chain_challenging",
+      "domain": "timing",
+      "title": "Active dasha chain asks for patience and consolidation",
+      "polarity": "challenging",
+      "condition": { "op": "dasha_chain_effect", "effect": -1 },
+      "traditional_text": "The running Vimshottari dasha chain tilts toward challenging house lordships or weaker dignity/strength, favouring consolidation and careful effort over overextension.",
+      "coaching_text": "Treat this chapter as skill-building and clean-up time rather than forcing high-risk leaps. Small repeatable wins compound best right now.",
+      "source": "BPHS ch. 53 v. 49; Laghu Parashari; unified promise model",
+      "depends_on_varga": ["D1"],
+      "strength_modifiers": [],
+      "exceptions_or_conflicts": [
+        { "when": { "op": "transit_in_houses_from_moon", "planet": "Jupiter", "houses": [2, 5, 7, 9, 11] }, "note": "Jupiter's supportive Gochara from Moon offers a helpful cushion during this dasha.", "cancels": false }
+      ]
+    },
+    {
+      "id": "timing.sade_sati_active",
+      "domain": "timing",
+      "title": "Saturn Sade Sati transit active",
+      "polarity": "challenging",
+      "condition": { "op": "saturn_phase_in", "phases": ["sade_sati_rising", "sade_sati_peak", "sade_sati_setting"] },
+      "traditional_text": "Transiting Saturn moves across the 12th, 1st, or 2nd sign from the natal Moon (Sade Sati), classically emphasizing accountability, patience, restructuring, and emotional maturity.",
+      "coaching_text": "This is a slow pruning phase: commitments that lack structure feel heavier, while honest habits, boundaries, and long-horizon work gain lasting weight.",
+      "source": "Phaladeepika ch. 26 (Saturn Gochara)",
+      "depends_on_varga": ["D1"],
+      "strength_modifiers": [],
+      "exceptions_or_conflicts": [
+        { "when": { "op": "dasha_chain_effect", "effect": 1 }, "note": "Supportive active dasha promise softens Sade Sati friction.", "cancels": false }
+      ]
+    },
+    {
+      "id": "timing.ashtama_ardhashtama_shani",
+      "domain": "timing",
+      "title": "Ashtama or Ardhashtama Shani transit",
+      "polarity": "challenging",
+      "condition": { "op": "saturn_phase_in", "phases": ["ashtama_shani", "ardhashtama_shani"] },
+      "traditional_text": "Transiting Saturn occupies the 8th (Ashtama) or 4th (Ardhashtama) sign from the natal Moon, calling for careful pacing, maintenance, and patience with home or workload shifts.",
+      "coaching_text": "Simplify optional obligations and focus on durable fundamentals rather than rushing expansion.",
+      "source": "Phaladeepika ch. 26",
+      "depends_on_varga": ["D1"],
+      "strength_modifiers": [],
+      "exceptions_or_conflicts": []
+    },
+    {
+      "id": "timing.jupiter_gochara_supportive",
+      "domain": "timing",
+      "title": "Supportive Jupiter Gochara from natal Moon",
+      "polarity": "supportive",
+      "condition": { "op": "transit_in_houses_from_moon", "planet": "Jupiter", "houses": [2, 5, 7, 9, 11] },
+      "traditional_text": "Jupiter transits one of its traditionally favourable houses from the natal Moon (2, 5, 7, 9, or 11), supporting learning, goodwill, counsel, and constructive opportunities.",
+      "coaching_text": "A good window to invest in mentoring, learning, collaboration, and clarifying long-term direction.",
+      "source": "Phaladeepika ch. 26; Rao ch. 25.2 (PDF 282-287)",
+      "depends_on_varga": ["D1"],
+      "strength_modifiers": [],
+      "exceptions_or_conflicts": []
+    }
+  ]
+}

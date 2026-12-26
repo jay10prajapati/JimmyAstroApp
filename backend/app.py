@@ -10,6 +10,7 @@ from fastapi.middleware.cors import CORSMiddleware
 from pydantic import BaseModel, Field
 
 from .chat import answer_chat
+from .glossary import get_glossary
 from .tools import TOOL_SCHEMAS, call_tool
 
 load_dotenv()
@@ -29,6 +30,7 @@ class ChatRequest(BaseModel):
     settings: dict[str, Any] | None = None
     history: list[dict[str, str]] = Field(default_factory=list)
     use_ai: bool = False
+    mode_preference: str = "coaching"  # coaching | traditional
 
 
 class ToolRequest(BaseModel):
@@ -57,10 +59,30 @@ def run_tool(name: str, payload: ToolRequest) -> dict[str, Any]:
         raise HTTPException(status_code=400, detail=str(exc)) from exc
 
 
+@app.get("/api/glossary")
+def glossary(term: str | None = None) -> dict[str, Any]:
+    return get_glossary(term)
+
+
+@app.post("/api/report")
+def report(payload: ToolRequest) -> dict[str, Any]:
+    try:
+        return call_tool("get_dual_mode_report", payload.birth, payload.settings)
+    except Exception as exc:
+        raise HTTPException(status_code=400, detail=str(exc)) from exc
+
+
 @app.post("/api/chat")
 def chat(payload: ChatRequest) -> dict[str, Any]:
     try:
-        return answer_chat(payload.birth, payload.message, payload.settings, payload.history, payload.use_ai)
+        return answer_chat(
+            payload.birth,
+            payload.message,
+            payload.settings,
+            payload.history,
+            payload.use_ai,
+            mode_preference=payload.mode_preference,
+        )
     except Exception as exc:
         raise HTTPException(status_code=400, detail=str(exc)) from exc
 

@@ -1,0 +1,86 @@
+{
+  "domain": "career",
+  "description": "Career, calling, skill, and education rules (10th/3rd/6th/11th, Amatyakaraka, D10/D24).",
+  "rules": [
+    {
+      "id": "career.tenth_lord_kendra_trikona",
+      "domain": "career",
+      "title": "10th lord well placed in Kendra, Trikona, or 11th",
+      "polarity": "supportive",
+      "condition": { "op": "planet_in_houses", "planet": "lord_10", "houses": [1, 4, 5, 7, 9, 10, 11] },
+      "traditional_text": "The 10th lord (Karma bhava) occupies a Kendra, Trikona, or the 11th house, classically supporting visible contribution, responsibility, and steady career progression.",
+      "coaching_text": "Your work builds traction best when tied to visible deliverables and compounding skill rather than isolated behind-the-scenes effort.",
+      "source": "BPHS ch. 24 (10th lord); Rao ch. 12 & D10",
+      "depends_on_varga": ["D1", "D10"],
+      "strength_modifiers": [
+        { "when": { "op": "planet_shadbala_strong", "planet": "lord_10", "value": true }, "effect": "supporting", "note": "Strong Shadbala supports sustained execution in career matters." },
+        { "when": { "op": "sav_house_at_least", "house": 10, "min": 28 }, "effect": "supporting", "note": "10th house carries 28+ SAV bindus, showing supportive capacity." }
+      ],
+      "exceptions_or_conflicts": [
+        { "when": { "op": "planet_combust", "planet": "lord_10", "value": true }, "note": "Combust 10th lord may delay recognition or require clearer credit boundaries.", "cancels": false }
+      ]
+    },
+    {
+      "id": "career.tenth_lord_dusthana",
+      "domain": "career",
+      "title": "10th lord in Dusthana (6, 8, or 12)",
+      "polarity": "challenging",
+      "condition": { "op": "planet_in_houses", "planet": "lord_10", "houses": [6, 8, 12] },
+      "traditional_text": "The 10th lord occupies the 6th, 8th, or 12th house, connecting vocation with service, problem-solving, research, behind-the-scenes craft, or foreign/remote contexts.",
+      "coaching_text": "Unconventional, specialist, or problem-fixing roles often fit far better than rigid status ladders. Build proof of competence quietly and consistently.",
+      "source": "BPHS ch. 24; Phaladeepika ch. 15",
+      "depends_on_varga": ["D1", "D10"],
+      "strength_modifiers": [
+        { "when": { "op": "planet_vipareeta", "planet": "lord_10", "value": true }, "effect": "supporting", "note": "Vipareeta configuration builds resilience through career pivots." }
+      ],
+      "exceptions_or_conflicts": []
+    },
+    {
+      "id": "career.sav_tenth_strong",
+      "domain": "career",
+      "title": "High Ashtakavarga strength in 10th house",
+      "polarity": "supportive",
+      "condition": { "op": "sav_house_at_least", "house": 10, "min": 30 },
+      "traditional_text": "The 10th house holds 30 or more Sarvashtakavarga (SAV) bindus, indicating strong collective planetary support for public work and responsibility.",
+      "coaching_text": "You have strong stamina for stepping into larger responsibilities when the work aligns with your natural strengths.",
+      "source": "Rao ch. 25.5 (Ashtakavarga, PDF 298-301)",
+      "depends_on_varga": ["D1"],
+      "strength_modifiers": [],
+      "exceptions_or_conflicts": []
+    },
+    {
+      "id": "career.dharma_karmadhipati",
+      "domain": "career",
+      "title": "9th–10th lord conjunction (Dharma-Karmadhipati)",
+      "polarity": "supportive",
+      "condition": { "op": "lords_conjunct", "a": "lord_9", "b": "lord_10" },
+      "traditional_text": "The lords of the 9th (Dharma) and 10th (Karma) join, forming a classical Raja Yoga linking purpose, ethics, and vocation.",
+      "coaching_text": "Career momentum multiplies when your daily work aligns with a value or mission you genuinely respect.",
+      "source": "Laghu Parashari; BPHS ch. 41; Rao PDF 124",
+      "depends_on_varga": ["D1", "D10"],
+      "strength_modifiers": [],
+      "exceptions_or_conflicts": [
+        { "when": { "op": "planet_dignity_in", "planet": "lord_10", "dignities": ["debilitated"] }, "note": "Debilitated 10th lord tempers the Raja Yoga's immediate magnitude.", "cancels": false }
+      ]
+    },
+    {
+      "id": "career.amatyakaraka_strong",
+      "domain": "career",
+      "title": "Amatyakaraka well supported",
+      "polarity": "supportive",
+      "condition": {
+        "op": "any",
+        "items": [
+          { "op": "planet_shadbala_strong", "planet": "amatyakaraka", "value": true },
+          { "op": "planet_in_houses", "planet": "amatyakaraka", "houses": [1, 4, 5, 7, 9, 10, 11] }
+        ]
+      },
+      "traditional_text": "The Amatyakaraka (second-highest degree planet) is well placed or strong in Shadbala, reinforcing vocational clarity and advisory skill.",
+      "coaching_text": "Lean into the qualities of your Amatyakaraka when picking projects — it marks where practical mastery develops most naturally.",
+      "source": "Rao ch. 10 (Chara Karakas); D24/D10 synthesis",
+      "depends_on_varga": ["D1", "D10", "D24"],
+      "strength_modifiers": [],
+      "exceptions_or_conflicts": []
+    }
+  ]
+}

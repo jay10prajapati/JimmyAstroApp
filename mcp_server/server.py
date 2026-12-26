@@ -65,11 +65,12 @@ def handle(message: dict[str, Any]) -> None:
         name = params.get("name")
         args = params.get("arguments") or {}
         birth = args.get("birth")
-        if not birth:
+        if not birth and name not in ("get_glossary", "lookup_classical_text"):
             _error(id_, -32602, "birth details are required; do not guess a chart")
             return
         try:
-            data = call_tool(name, birth, args.get("settings"), at=args.get("at"), minutes=args.get("minutes"))
+            call_kwargs = {k: v for k, v in args.items() if k not in ("birth", "settings")}
+            data = call_tool(name, birth, args.get("settings"), **call_kwargs)
         except Exception as exc:
             _error(id_, -32000, str(exc))
             return
