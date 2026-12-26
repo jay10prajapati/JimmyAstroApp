@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest'
 import { castChart } from '@/engine/chart'
 import { vimsottari } from '@/engine/dasha'
+import { analyseNatal } from '@/engine/promise'
 import { DEFAULT_SETTINGS, type BirthInput } from '@/engine/types'
 import { collectGlossaryTerms, writeGroundedAnswer } from '@/guidance/grounded'
 import { buildEvidencePacket } from '@/guidance/queryRouter'
@@ -32,7 +33,8 @@ describe('server-free browser guidance engine', () => {
     await loadSwe()
     const chart = castChart(SAMPLE, DEFAULT_SETTINGS)
     const dashas = vimsottari(chart.positions.Moon.longitude, chart.jd, DEFAULT_SETTINGS.yearModel, 2)
-    const ledger = buildBrowserLedger(chart, dashas)
+    const natal = analyseNatal(chart)
+    const ledger = buildBrowserLedger(chart, dashas, natal)
     expect(ledger.lagna.sign).toBe('Aries')
     expect(ledger.planets.Moon.sign).toBe('Scorpio')
 

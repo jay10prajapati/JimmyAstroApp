@@ -4,7 +4,7 @@
 import { ashtakavarga } from '@/engine/ashtakavarga'
 import { houseFrom, SIGN_LORDS } from '@/engine/core'
 import { dashaChainAt } from '@/engine/dasha'
-import { analyseNatal, chainPromise, type LordPromise } from '@/engine/promise'
+import { chainPromise, type LordPromise, type NatalAnalysis } from '@/engine/promise'
 import type { Chart, DashaPeriod, Planet, SignIndex } from '@/engine/types'
 import { PLANETS } from '@/engine/types'
 
@@ -125,8 +125,12 @@ function buildDispositorChains(signs: Record<Planet, SignIndex>): Record<Planet,
   return out
 }
 
-export function buildBrowserLedger(chart: Chart, dashas: readonly DashaPeriod[], atJd?: number): BrowserLedger {
-  const natal = analyseNatal(chart)
+export function buildBrowserLedger(
+  chart: Chart,
+  dashas: readonly DashaPeriod[],
+  natal: Pick<NatalAnalysis, 'yogas' | 'promise'>,
+  atJd?: number,
+): BrowserLedger {
   const asc = chart.positions.Asc.sign
   const moonSign = chart.positions.Moon.sign
   const sunSign = chart.positions.Sun.sign

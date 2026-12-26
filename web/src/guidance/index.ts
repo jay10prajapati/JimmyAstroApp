@@ -40,9 +40,17 @@ export interface BrowserReportPayload {
   disclaimer: string
 }
 
+async function loadChartAndLedger(birth: BirthInput, settings: Settings) {
+  const [{ chart, dashas }, { yogas, promise }] = await Promise.all([
+    runEngine((e) => e.chart(birth, settings)),
+    runEngine((e) => e.yogas(birth, settings)),
+  ])
+  const ledger = buildBrowserLedger(chart, dashas, { yogas, promise })
+  return { chart, dashas, ledger }
+}
+
 export async function buildBrowserReport(birth: BirthInput, settings: Settings): Promise<BrowserReportPayload> {
-  const { chart, dashas } = await runEngine((e) => e.chart(birth, settings))
-  const ledger = buildBrowserLedger(chart, dashas)
+  const { ledger } = await loadChartAndLedger(birth, settings)
   const domains = evaluateAllDomains(ledger)
   return {
     lagna: { sign: ledger.lagna.sign, degree_in_sign: ledger.lagna.degree_in_sign },
@@ -91,8 +99,7 @@ export async function answerBrowserChat(
   useAi: boolean,
   byoConfig: ByoAiConfig,
 ): Promise<BrowserChatResult> {
-  const { chart, dashas } = await runEngine((e) => e.chart(birth, settings))
-  const ledger = buildBrowserLedger(chart, dashas)
+  const { chart, dashas, ledger } = await loadChartAndLedger(birth, settings)
   const packet = buildEvidencePacket(message, ledger)
   const grounded = writeGroundedAnswer(packet, modePreference)
 
