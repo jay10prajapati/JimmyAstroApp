@@ -3,9 +3,10 @@
 .env.*
 !.env.example
 
-# Personal chart data
+# Personal chart data and local copyrighted reference notes
 /private/
 /local/
+docs/classical_texts/local/
 *.local.json
 /birth*.json
 /my_*.json

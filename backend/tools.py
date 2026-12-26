@@ -634,9 +634,9 @@ _EXTRA_PARAMS: dict[str, tuple[dict[str, Any], list[str], str]] = {
         "Detailed yoga condition matches with yoga_review weakening factors, cancellations, and pending ties.",
     ),
     "lookup_classical_text": (
-        {"query": {"type": "string", "description": "Topic or phrase to search in local classical texts"}},
+        {"query": {"type": "string", "description": "Topic, Lagna, dasha, yoga, transit, or varga phrase to search in classical Parashari reference notes"}},
         ["query"],
-        "Search optional user-supplied classical texts under docs/classical_texts/.",
+        "BM25 search across curated Classical Parashari reference packs (BPHS dasha effects, Phaladeepika Gochara/Sade Sati, Laghu Parashari all 12 Lagnas, yoga cancellations/exceptions, D2-D27 varga guides) plus any personal notes in docs/classical_texts/local/.",
     ),
     "match_profiles": (
         {"birth_b": {"type": "object", "description": "Second person's birth details (date, time, timezone, latitude, longitude)"}},

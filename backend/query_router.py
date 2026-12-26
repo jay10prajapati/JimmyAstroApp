@@ -246,6 +246,43 @@ def _house_detail(house: int, ledger: dict[str, Any]) -> dict[str, Any]:
     }
 
 
+INTENT_RAG_TERMS: dict[str, str] = {
+    "relationships": "D9 Navamsa marriage partnership",
+    "career": "D10 Dashamsa career vocation",
+    "wealth_dharma": "D2 Hora D20 Vimshamsa dharma wealth",
+    "education": "D24 Chaturvimshamsa learning education",
+    "mind": "D27 Bhamsha Kemadruma resilience",
+    "timing": "Mahadasha Antardasha Gochara double transit",
+    "home": "Ardhashtama home 4th",
+    "foreign": "12th Dusthana foreign dasha",
+}
+
+
+def _build_rag_query(
+    message: str,
+    intents: list[str],
+    entities: dict[str, Any],
+    ledger: dict[str, Any],
+) -> str:
+    parts: list[str] = [message]
+    for intent in intents:
+        if intent in INTENT_RAG_TERMS:
+            parts.append(INTENT_RAG_TERMS[intent])
+    for v in entities.get("vargas") or []:
+        parts.append(v)
+    for y in entities.get("yogas") or []:
+        parts.append(y)
+    for p in entities.get("planets") or []:
+        parts.append(p)
+    lagna_sign = ledger["layers"]["1_placement_stability"]["lagna"].get("sign")
+    if lagna_sign and any(i in intents for i in ("planet_focus", "house_focus", "general_chart")):
+        parts.append(f"{lagna_sign} Lagna")
+    saturn_phase = ledger["layers"]["7_timing_activation"].get("saturn_phase")
+    if saturn_phase and saturn_phase != "none" and "timing" in intents:
+        parts.append(saturn_phase.replace("_", " "))
+    return " ".join(parts)
+
+
 def build_evidence_packet(message: str, ledger: dict[str, Any]) -> dict[str, Any]:
     """Build a focused, verified Evidence Packet tailored strictly to the user's question."""
     entities = extract_entities(message, ledger)
@@ -307,8 +344,9 @@ def build_evidence_packet(message: str, ledger: dict[str, Any]) -> dict[str, Any
         if cw["planet"] in target_planets:
             sensitivity_warnings.append(f"{cw['planet']} is at {cw['degree_in_sign']}° {cw['sign']} (near sign cusp).")
 
-    # Optional user-supplied classical texts (empty list if docs/classical_texts/ is empty)
-    rag_hits = search_classical_texts(message, max_hits=3)
+    # Enriched BM25 lookup over curated classical Parashari packs (+ local/ notes)
+    rag_query = _build_rag_query(message, intents, entities, ledger)
+    rag_hits = search_classical_texts(rag_query, max_hits=4)
 
     # Primary kind label for legacy callers
     primary_kind = next((i for i in ("relationships", "career", "wealth_dharma", "mind", "timing") if i in intents), intents[0])
