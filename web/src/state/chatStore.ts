@@ -50,9 +50,31 @@ export interface StoredChatTurn {
   glossaryTerms?: StoredGlossaryTerm[]
   citations?: { label: string; detail: string }[]
   mode?: string
+  engine?: 'wasm' | 'python'
   aiRequested?: boolean
   aiError?: string
   timestamp?: string
+}
+
+export type DevEngineMode = 'wasm' | 'python'
+const DEV_ENGINE_KEY = 'jimmy.dev.engine'
+
+export function getDevEngineMode(): DevEngineMode {
+  if (!import.meta.env.DEV) return 'wasm'
+  try {
+    return localStorage.getItem(DEV_ENGINE_KEY) === 'python' ? 'python' : 'wasm'
+  } catch {
+    return 'wasm'
+  }
+}
+
+export function setDevEngineMode(mode: DevEngineMode): void {
+  if (!import.meta.env.DEV) return
+  try {
+    localStorage.setItem(DEV_ENGINE_KEY, mode)
+  } catch {
+    // ignore
+  }
 }
 
 export interface SavedSnapshot {

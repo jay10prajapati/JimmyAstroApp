@@ -5,15 +5,17 @@ import { useEffect, useMemo, useState, type FormEvent } from 'react'
 import type { RouteComponentProps } from 'wouter'
 import { useT } from '@/i18n'
 import { pageTitle, useDocumentTitle } from '@/lib/documentTitle'
+import { answerBrowserChat } from '@/guidance'
+import { useByoAiConfig } from '@/state/aiKeyStore'
 import {
   clearChatHistory,
   downloadJsonFile,
+  getDevEngineMode,
   loadChatHistory,
   saveChatHistory,
-  type StoredAnalysisSummary,
+  setDevEngineMode,
+  type DevEngineMode,
   type StoredChatTurn,
-  type StoredFinding,
-  type StoredGlossaryTerm,
 } from '@/state/chatStore'
 import { profileName, useProfile } from '@/state/profiles'
 import { calcSettings, useSettings } from '@/state/settings'
@@ -22,25 +24,12 @@ import { Callout } from '@/ui/components/Callout'
 import { Card } from '@/ui/components/Card'
 import { SectionHeader } from '@/ui/components/SectionHeader'
 import { AiToggle } from '@/ui/chat/AiToggle'
+import { ByoKeyCard } from '@/ui/chat/ByoKeyCard'
 import { ChatMarkdown } from '@/ui/chat/ChatMarkdown'
 import { GlossaryList } from '@/ui/chat/GlossaryTerm'
 import { FindingCard } from '@/ui/chat/TrustBadges'
 import { ForecastDisclaimer, ProfileMissing } from '@/ui/forecast/ForecastStates'
 import { Page } from '@/ui/layout/Page'
-
-interface ChatResponse {
-  answer: string
-  citations?: { label: string; detail: string }[]
-  findings?: StoredFinding[]
-  analysis?: StoredAnalysisSummary
-  sensitivity_warnings?: string[]
-  glossary_terms?: StoredGlossaryTerm[]
-  tools_used?: string[]
-  mode?: string
-  ai_requested?: boolean
-  ai_error?: string | null
-  detail?: string
-}
 
 const STARTERS = ['chat.promptMind', 'chat.promptCareer', 'chat.promptGoal', 'chat.promptStruggle', 'chat.promptWorking'] as const
 
@@ -48,11 +37,13 @@ export default function ChatPage({ params }: RouteComponentProps<{ id: string }>
   const { t } = useT()
   const profile = useProfile(params.id)
   const settings = useSettings()
+  const byoAi = useByoAiConfig()
   const name = profile ? profileName(profile) : ''
   useDocumentTitle(pageTitle(t('nav.chat'), name || undefined))
   const [draft, setDraft] = useState('')
   const [turns, setTurns] = useState<StoredChatTurn[]>(() => (profile ? loadChatHistory(profile.id) : []))
   const [modePreference, setModePreference] = useState<'coaching' | 'traditional'>('coaching')
+  const [devEngine, setDevEngine] = useState<DevEngineMode>(() => getDevEngineMode())
   const [pending, setPending] = useState(false)
   const [error, setError] = useState<string | null>(null)
   const starters = useMemo(() => STARTERS.map((key) => t(key)), [t])
@@ -78,36 +69,78 @@ export default function ChatPage({ params }: RouteComponentProps<{ id: string }>
     const historyPayload = turns.slice(-8).map((turn) => ({ role: turn.role, content: turn.content }))
     setTurns((prev) => [...prev, { role: 'user', content: message, timestamp: new Date().toISOString() }])
     try {
-      const response = await fetch('/api/chat', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
+      const activeEngine: DevEngineMode = import.meta.env.DEV ? devEngine : 'wasm'
+      if (import.meta.env.DEV && activeEngine === 'python') {
+        const response = await fetch('/api/chat', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            birth,
+            settings: calcSettings(settings),
+            message,
+            history: historyPayload,
+            use_ai: settings.aiEnabled,
+            mode_preference: modePreference,
+          }),
+        })
+        const data = (await response.json()) as {
+          answer: string
+          mode?: string
+          ai_requested?: boolean
+          ai_error?: string | null
+          findings?: StoredChatTurn['findings']
+          analysis?: StoredChatTurn['analysis']
+          sensitivity_warnings?: string[]
+          glossary_terms?: StoredChatTurn['glossaryTerms']
+          citations?: StoredChatTurn['citations']
+          detail?: string
+        }
+        if (!response.ok) throw new Error(data.detail || t('chat.error'))
+        setTurns((prev) => [
+          ...prev,
+          {
+            role: 'assistant',
+            content: data.answer,
+            findings: data.findings ?? [],
+            analysis: data.analysis,
+            sensitivityWarnings: data.sensitivity_warnings ?? [],
+            glossaryTerms: data.glossary_terms ?? [],
+            citations: data.citations ?? [],
+            mode: data.mode ?? 'grounded',
+            engine: 'python',
+            aiRequested: data.ai_requested,
+            aiError: data.ai_error ?? undefined,
+            timestamp: new Date().toISOString(),
+          },
+        ])
+      } else {
+        const data = await answerBrowserChat(
           birth,
-          settings: calcSettings(settings),
+          calcSettings(settings),
           message,
-          history: historyPayload,
-          use_ai: settings.aiEnabled,
-          mode_preference: modePreference,
-        }),
-      })
-      const data = (await response.json()) as ChatResponse
-      if (!response.ok) throw new Error(data.detail || t('chat.error'))
-      setTurns((prev) => [
-        ...prev,
-        {
-          role: 'assistant',
-          content: data.answer,
-          findings: data.findings ?? [],
-          analysis: data.analysis,
-          sensitivityWarnings: data.sensitivity_warnings ?? [],
-          glossaryTerms: data.glossary_terms ?? [],
-          citations: data.citations ?? [],
-          mode: data.mode ?? undefined,
-          aiRequested: data.ai_requested,
-          aiError: data.ai_error ?? undefined,
-          timestamp: new Date().toISOString(),
-        },
-      ])
+          historyPayload,
+          modePreference,
+          settings.aiEnabled,
+          byoAi,
+        )
+        setTurns((prev) => [
+          ...prev,
+          {
+            role: 'assistant',
+            content: data.answer,
+            findings: data.findings,
+            analysis: data.analysis,
+            sensitivityWarnings: data.sensitivityWarnings,
+            glossaryTerms: data.glossaryTerms,
+            citations: data.citations,
+            mode: data.mode,
+            engine: 'wasm',
+            aiRequested: data.aiRequested,
+            aiError: data.aiError,
+            timestamp: new Date().toISOString(),
+          },
+        ])
+      }
     } catch (err) {
       setError(err instanceof Error ? err.message : t('chat.error'))
     } finally {
@@ -134,7 +167,13 @@ export default function ChatPage({ params }: RouteComponentProps<{ id: string }>
         title={t('chat.title')}
         description={t('chat.lead')}
       />
-      <Callout className="mt-5">{t('chat.privacy')}</Callout>
+      <Callout className="mt-5">
+        Runs 100% locally in your browser (zero server required). Birth details stay on this device; optional AI calls your chosen provider directly over HTTPS using your own key.
+      </Callout>
+
+      <div className="mt-4">
+        <ByoKeyCard />
+      </div>
 
       <div className="mt-5 flex flex-wrap items-center justify-between gap-4">
         <div className="space-y-2">
@@ -143,6 +182,24 @@ export default function ChatPage({ params }: RouteComponentProps<{ id: string }>
           <p className="text-sm text-[var(--text-muted)]">{settings.aiEnabled ? t('chat.aiOnNote') : t('chat.aiOffNote')}</p>
         </div>
         <div className="flex flex-wrap items-center gap-2">
+          {import.meta.env.DEV && (
+            <div className="inline-flex items-center rounded-xl border border-dashed border-[var(--accent)]/50 bg-[var(--surface-2)] p-1" title="Visible only in local dev">
+              <Button
+                size="sm"
+                variant={devEngine === 'wasm' ? 'primary' : 'ghost'}
+                onClick={() => { setDevEngine('wasm'); setDevEngineMode('wasm') }}
+              >
+                WASM
+              </Button>
+              <Button
+                size="sm"
+                variant={devEngine === 'python' ? 'primary' : 'ghost'}
+                onClick={() => { setDevEngine('python'); setDevEngineMode('python') }}
+              >
+                Python API
+              </Button>
+            </div>
+          )}
           <div className="inline-flex rounded-xl border border-[var(--surface-border)] bg-[var(--surface-2)] p-1">
             <Button size="sm" variant={modePreference === 'coaching' ? 'primary' : 'ghost'} onClick={() => setModePreference('coaching')}>
               Coaching
@@ -219,6 +276,11 @@ export default function ChatPage({ params }: RouteComponentProps<{ id: string }>
                           ? 'Grounded · AI fallback'
                           : 'Grounded · no AI'}
                     </span>
+                    {import.meta.env.DEV && (
+                      <span className="inline-flex items-center rounded-full border border-dashed border-[var(--surface-border)] bg-[var(--surface-1)] px-2.5 py-0.5 text-xs font-medium text-[var(--text-muted)]">
+                        Engine: {turn.engine === 'python' ? 'Python API' : 'WASM'}
+                      </span>
+                    )}
                   </div>
                   {turn.aiError && (
                     <Callout tone="warning" title="AI fallback reason">

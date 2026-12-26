@@ -5,7 +5,16 @@ import { useEffect, useState } from 'react'
 import type { RouteComponentProps } from 'wouter'
 import { useT } from '@/i18n'
 import { pageTitle, useDocumentTitle } from '@/lib/documentTitle'
-import { downloadJsonFile, loadSnapshots, saveSnapshot, type SavedSnapshot, type StoredFinding } from '@/state/chatStore'
+import {
+  downloadJsonFile,
+  getDevEngineMode,
+  loadSnapshots,
+  saveSnapshot,
+  setDevEngineMode,
+  type DevEngineMode,
+  type SavedSnapshot,
+} from '@/state/chatStore'
+import { buildBrowserReport, type BrowserReportPayload } from '@/guidance'
 import { profileName, useProfile } from '@/state/profiles'
 import { calcSettings, useSettings } from '@/state/settings'
 import { Button } from '@/ui/components/Button'
@@ -25,38 +34,6 @@ const DOMAIN_META: { id: string; label: string }[] = [
   { id: 'wealth_dharma', label: 'Wealth & Dharma' },
 ]
 
-interface ConfirmationRow {
-  frames_checked: string[]
-  houses: number[]
-  house_lords: string[]
-  supporting: string[]
-  contradicting: string[]
-  status_tags: string[]
-  unstable_vargas: string[]
-}
-
-interface ReportPayload {
-  lagna: { sign: string; degree_in_sign: number }
-  moon: { sign: string; nakshatra?: string; house_from_lagna?: number }
-  sun: { sign: string; house_from_lagna?: number }
-  badhaka_sign: string
-  badhaka_lord: string
-  pending_mercury_nature: boolean
-  bhava_chalit_cusp_warnings: { planet: string; sign: string; degree_in_sign: number; note: string }[]
-  unstable_varga_placements: Record<string, Record<string, string[]>>
-  timing: {
-    mahadasha?: { lord: string; start?: string; end?: string } | null
-    antardasha?: { lord: string; start?: string; end?: string } | null
-    pratyantardasha?: { lord: string } | null
-    saturn_phase?: string | null
-    chain_promise?: { score: number; effect: number; from_main?: number | null } | null
-  }
-  confirmation: Record<string, ConfirmationRow>
-  domains: Record<string, StoredFinding[]>
-  disclaimer?: string
-  detail?: string
-}
-
 export default function GuidanceReportPage({ params }: RouteComponentProps<{ id: string }>) {
   const { t } = useT()
   const profile = useProfile(params.id)
@@ -65,8 +42,9 @@ export default function GuidanceReportPage({ params }: RouteComponentProps<{ id:
   useDocumentTitle(pageTitle('Guidance Report', name || undefined))
 
   const [mode, setMode] = useState<'traditional' | 'coaching'>('traditional')
+  const [devEngine, setDevEngine] = useState<DevEngineMode>(() => getDevEngineMode())
   const [activeDomain, setActiveDomain] = useState<string>('core')
-  const [report, setReport] = useState<ReportPayload | null>(null)
+  const [report, setReport] = useState<BrowserReportPayload | null>(null)
   const [loading, setLoading] = useState(false)
   const [error, setError] = useState<string | null>(null)
   const [snapshots, setSnapshots] = useState<SavedSnapshot[]>(() => (profile ? loadSnapshots(profile.id) : []))
@@ -76,19 +54,24 @@ export default function GuidanceReportPage({ params }: RouteComponentProps<{ id:
     setLoading(true)
     setError(null)
     try {
-      const response = await fetch('/api/report', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          birth: profile.birth,
-          settings: calcSettings(settings),
-        }),
-      })
-      const data = (await response.json()) as ReportPayload
-      if (!response.ok) throw new Error(data.detail || 'Could not compute guidance report.')
-      setReport(data)
+      if (import.meta.env.DEV && devEngine === 'python') {
+        const response = await fetch('/api/report', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            birth: profile.birth,
+            settings: calcSettings(settings),
+          }),
+        })
+        const data = (await response.json()) as BrowserReportPayload & { detail?: string }
+        if (!response.ok) throw new Error(data.detail || 'Could not compute guidance report via Python API.')
+        setReport(data)
+      } else {
+        const data = await buildBrowserReport(profile.birth, calcSettings(settings))
+        setReport(data)
+      }
     } catch (err) {
-      setError(err instanceof Error ? err.message : 'Could not reach the local Python backend.')
+      setError(err instanceof Error ? err.message : 'Could not compute guidance report.')
     } finally {
       setLoading(false)
     }
@@ -97,7 +80,7 @@ export default function GuidanceReportPage({ params }: RouteComponentProps<{ id:
   useEffect(() => {
     void fetchReport()
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [profile?.id, settings.ayanamsa, settings.node, settings.yearModel])
+  }, [profile?.id, settings.ayanamsa, settings.node, settings.yearModel, devEngine])
 
   if (!profile) return <ProfileMissing />
 
@@ -128,7 +111,26 @@ export default function GuidanceReportPage({ params }: RouteComponentProps<{ id:
       />
 
       <div className="mt-5 flex flex-wrap items-center justify-between gap-3">
-        <div className="inline-flex rounded-xl border border-[var(--surface-border)] bg-[var(--surface-2)] p-1">
+        <div className="flex flex-wrap items-center gap-2">
+          {import.meta.env.DEV && (
+            <div className="inline-flex items-center rounded-xl border border-dashed border-[var(--accent)]/50 bg-[var(--surface-2)] p-1" title="Visible only in local dev">
+              <Button
+                size="sm"
+                variant={devEngine === 'wasm' ? 'primary' : 'ghost'}
+                onClick={() => { setDevEngine('wasm'); setDevEngineMode('wasm') }}
+              >
+                WASM
+              </Button>
+              <Button
+                size="sm"
+                variant={devEngine === 'python' ? 'primary' : 'ghost'}
+                onClick={() => { setDevEngine('python'); setDevEngineMode('python') }}
+              >
+                Python API
+              </Button>
+            </div>
+          )}
+          <div className="inline-flex rounded-xl border border-[var(--surface-border)] bg-[var(--surface-2)] p-1">
           <Button
             size="sm"
             variant={mode === 'traditional' ? 'primary' : 'ghost'}
@@ -143,6 +145,7 @@ export default function GuidanceReportPage({ params }: RouteComponentProps<{ id:
           >
             Self-Reflection Coaching
           </Button>
+          </div>
         </div>
         <div className="flex flex-wrap gap-2">
           <Button size="sm" variant="secondary" onClick={() => void fetchReport()} disabled={loading}>
