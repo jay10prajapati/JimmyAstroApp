@@ -29,7 +29,7 @@ function contentSecurityPolicy(): Plugin {
           "style-src 'self' 'unsafe-inline'",
           "img-src 'self' data: blob:",
           "font-src 'self'",
-          "connect-src 'self'",
+          "connect-src 'self' https: http://localhost:* http://127.0.0.1:*",
           "worker-src 'self'",
           "manifest-src 'self'",
           "object-src 'none'",
